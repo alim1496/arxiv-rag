@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# Data (reproduced by running data/fetch_papers.py)
+data/papers.json
+
+# OS
+.DS_Store
+Thumbs.db

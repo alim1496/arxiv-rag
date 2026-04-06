@@ -1,0 +1,4 @@
+requests
+rank_bm25
+ollama
+streamlit
