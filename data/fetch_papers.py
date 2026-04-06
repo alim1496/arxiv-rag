@@ -25,6 +25,13 @@ QUERIES = [
 NS = '{http://www.w3.org/2005/Atom}'
 
 
+def _elem_text(elem: ET.Element | None, *, collapse_ws: bool = True) -> str:
+    if elem is None or elem.text is None:
+        return ''
+    s = elem.text.strip()
+    return s.replace('\n', ' ') if collapse_ws else s
+
+
 def fetch(query: str, max_results: int = 60) -> list:
     url = (
         f"http://export.arxiv.org/api/query"
@@ -37,10 +44,13 @@ def fetch(query: str, max_results: int = 60) -> list:
     root = ET.fromstring(resp.text)
     papers = []
     for entry in root.findall(f'{NS}entry'):
-        title   = entry.find(f'{NS}title').text.strip().replace('\n', ' ')
-        summary = entry.find(f'{NS}summary').text.strip().replace('\n', ' ')
-        link    = entry.find(f'{NS}id').text.strip()
-        authors = [a.find(f'{NS}name').text for a in entry.findall(f'{NS}author')]
+        title = _elem_text(entry.find(f'{NS}title'))
+        summary = _elem_text(entry.find(f'{NS}summary'))
+        link = _elem_text(entry.find(f'{NS}id'), collapse_ws=False)
+        authors = [
+            _elem_text(a.find(f'{NS}name'), collapse_ws=False)
+            for a in entry.findall(f'{NS}author')
+        ]
         papers.append({
             'title':   title,
             'authors': authors[:3],

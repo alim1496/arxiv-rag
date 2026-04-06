@@ -46,4 +46,5 @@ Guidelines:
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
     )
-    return response.message.content.strip()
+    text = response.message.content or ""
+    return text.strip()

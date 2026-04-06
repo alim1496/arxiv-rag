@@ -27,7 +27,7 @@ class Retriever:
 
     def retrieve(self, query: str, top_k: int = 5) -> list[dict]:
         tokens = tokenize(query)
-        scores = self.bm25.get_scores(tokens)
+        scores = [float(s) for s in self.bm25.get_scores(tokens)]
 
         ranked = sorted(
             enumerate(scores),
